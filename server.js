@@ -10,3 +10,13 @@ const app = express();
 //웹서버에서 사용할 포트 번호 설정
 const PORT = 3000;
 
+//정적 파일을 제공하기 위한 미들웨어 등록
+/*
+__dirname : 현재 자바스크립트 파일이 위치한 디렉터링의 절대경로
+path.join() : 여러 경로를 운영체제에 맞게 하나의 경로로 결합
+express.static() : 지정된 디렉터리의 HTML, CSS, JS, 이미지 등을 제공
+app.use : 애플리케이션에 미들웨어를 등록
+*/
+app.use(express.static(path.join(__dirname, 'public')));
+
+//
