@@ -22,5 +22,5 @@ app.use(express.static(path.join(__dirname, 'public')));
 //지정된 포트 번호로 웹서버를 실행하고 클라이언트의 요청을 대기
 app.listen(PORT, () => {
     //서버가 정상적으로 실행되면 콜백 함수가 호출(서버 접속 주소를 콘솔에 출력)
-    console.log('서버 실행중: http://localhost:${PORT}');
+    console.log(`서버 실행중: http://localhost:${PORT}`);
 });
