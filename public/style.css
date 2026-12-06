@@ -14,36 +14,60 @@ body {
 
     /*웹페이지 전체 배경색을 밝은 회색으로 설정*/
     background: #f5f5f5;
+
+    /*사이드바와 본문을 가로 배치*/
+    display: flex;
+
+    /*HTML 요소의 최소 높이를 브라우저 뷰포트 높이의 100%로 설정*/
+    min-height: 100vh;
 }
 
 /*상단 내비게이션 메뉴 영역의 스타일*/
 nav {
-    /*Flexbox 레이아웃을 사용하여 자식 요소를 기본적으로 가로 배치*/
-    display: flex;
+    /*내비게이션(사이드바)의 너비를 220px로 설정*/
+    width: 220px;
 
-    /*자식 요소 사이의 간격을 8px로 설정*/
-    gap: 8px;
+    /*Flexbox에서 공간이 부족하더라도 내비게이션의 너비가 줄어들지 않도록 설정*/
+    flex-shrink: 0;
 
-    /*자식 요소를 교차축(현재 세로방향)의 중앙에 정렬*/
-    align-items: center;
+    /*내비게이션의 배경을 흰색 으로 설정*/
+    background: #fff;
 
-    /*내부 여백을 위아래 12px, 좌우 20px로 설정*/
-    padding: 12px 20px;
+    /*내비게이션 오른쪽에 1px 도께의 밝은 회색 실선 테두리를 설정*/
+    border-right: 1px solid #e5e5e5;
 
-    /*내비게이션의 배경을 어두운 회색으로 설정*/
-    background: #222;
+    /*내부 여백을 위아래 20px, 좌우 12px로 설정*/
+    padding: 20px 12px;
+
+    /*메뉴를 세로로 쌓기*/
+    flex-direction: column;
+
+    /*자식 요소 사이의 간격을 4px로 설정*/
+    gap: 4px;
 }
 
 /*logo 클래스를 가진 요소의 스타일*/
 .logo {
-    /*글자색을 흰색으로 설정*/
-    color: #fff;
-
     /*글자를 굵게 표시*/
     font-weight: bold;
 
-    /*오른쪽의 남은 공간을 여백으로 사용하여 메뉴 버튼들을 오른쪽으로 밀어냄*/
-    margin-right: auto;
+    /*로고의 글자 크기를 18px로 설정*/
+    font-size: 18px;
+
+    /*내부 여백을 위쪽 0px, 좌우 12px, 아래쪽 16px*/
+    padding: 0 12px 16px;
+}
+
+/*group 클래스를 가진 메뉴 그룹 제목의 스타일 설정*/
+.group {
+    /*그룹 제목의 글자 크기를 12px로 설정*/
+    font-size: 12px;
+
+    /*그룹 제목의 글자색을 회색으로 설정*/
+    color: #999;
+
+    /*내부 여백을 위쪽 16px, 좌우 12px, 아래쪽 4px로 설정*/
+    padding: 16px 12px 4px;
 }
 
 /*nav 요소 내부에 존재하는 모든 button 요소의 스타일*/
@@ -54,11 +78,17 @@ nav button {
     /*버튼의 테두리를 제거*/
     border: none;
 
-    /*버튼의 기본 글자색을 회색으로 설정*/
-    color: #aaa;
+    /*버튼 내부의 텍스트를 왼쪽으로 정렬*/
+    text-align: left;
 
-    /*버튼의 내부 여백을 위아래 8px, 좌우 12px로 설정*/
-    padding: 8px 12px;
+    /*버튼의 내부 여백을 위아래 10px, 좌우 12px로 설정*/
+    padding: 10px 12px;
+
+    /*버튼의 모서리르 8px의 반지름으로 둥글게 설정*/
+    border-radius: 8px;
+
+    /*버튼의 기본 글자색을 회색으로 설정*/
+    color: #444;
 
     /*마우스를 버튼 위에 올리면 손가락 모양의 커서로 변경*/
     cursor: pointer;
@@ -67,19 +97,31 @@ nav button {
     font-size: 15px;
 }
 
+/*nav 내부의 버튼에 마우스 커서를 올렸을때 적영되는 스타일*/
+nav button:hover {
+    /*버튼의 배경색을 밝은 회색으로 변경*/
+    background: #f0f0f0;
+}
+
 /*nav 내부의 button 중 active 클래스를 가진 버튼의 스타일*/
 nav button.active {
-    /*활성화된 버튼의 글자색을 흰색으로 설정*/
-    color: #fff;
+    /*활성화된 버튼의 배경색을 연한 파란색으로 설정*/
+    background: #e8f1ff;
 
-    /*버튼 아래쪽에 2px 두께의 파란색 실선 테두리 추가*/
-    border-bottom: 2px solid #4da3ff;
+    /*활성화된 버튼의 글자색을 파란으로 설정*/
+    color: #1a6dff;
+
+    /*활성화된 버튼의 글자를 굵게 표시*/
+    font-weight: bold;
 }
 
 /*웹페이지의 주요 콘텐츠 영역 스타일*/
 main {
-    /*상하 좌우 내부 여백을 모두 24px로 설정*/
-    padding: 24px;
+    /*Flexbox에서 사이드바를 제외한 나머지 공간을 본문 영역이 차지하도록 설정*/
+    flex: 1;
+
+    /*상하 좌우 내부 여백을 모두 32px로 설정*/
+    padding: 32px;
 }
 
 /*tab 클래스를 가진 모든 콘텐츠 영역의 기본 스타일*/
