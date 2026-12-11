@@ -63,7 +63,63 @@
         <section id="calendar" class="tab"><h1>달력</h1><p>준비중</p></section>
 
         <!--부품 관리 화면 영역-->
-        <section id="parts" class="tab"><h1>부품 관리</h1><p>준비중</p></section>
+        <!--id="parts" : 부품 관리 탭을 고유하게 식별하기 위한 ID-->
+        <!--class="tab" : 탭화면에 공통 스타일을 적용하기 위한 클래스-->
+        <section id="parts" class="tab">
+            <!--부품 관리 화면의 제목-->
+            <h1>부품 관리</h1>
+                <!--부품 정보를 입력하고 제출하기 위한 폼 영역-->
+                <!--id="part-form" : JavaScript에서 해당 폼을 식별하기 위한 ID-->
+                <!--class="card" : 카드 형태의 디자인을 적용하기 위한 클래스-->
+                <form id="part-form" class="card">
+                    <!--부품명 입력 필드-->
+                    <!--name : 입력 데이터를 구분하기 위한 이름-->
+                    <!--placeholder : 입력값이 없을때 표시되는 안내 문구-->
+                    <!--required : 반드시 값을 입력해야 하는 필수 입력 속성-->
+                    <input name="model" placeholder="모델명 *" required>
+
+                    <!--부품 모델명 입력 필드-->
+                    <input name="model" placeholder="모델명">
+                    
+                    <!--부품 수량 입력 필드-->
+                    <!--type="number" : 숫자 입력 필드로 설정-->
+                    <!--min="0" : 입력 가능한 최솟값을 0으로 설정-->
+                    <input name="quantity" type="number" min="0" placeholder="수량">
+
+                    <!--부품 보관 위치 입력 필드-->
+                    <input name="location" placeholder="보관 위치">
+
+                    <!--폼에 입력된 데이터를 제출하기 위한 버튼-->
+                    <!--type="submit" : 클릭시 폼 제출 동작을 실행-->
+                    <button type="submit">추가</button>
+                </form>
+
+                <!--등록된 부품 목록을 표 형태로 표시하는 영역-->
+                <!--class="card" : 카드 형태의 디자인을 적용하기 위한 클래스-->
+                <table class="card">
+
+                    <!--테이블의 제목 행을 정의하는 영역-->
+                    <thead>
+
+                        <!--테이블의 한 행(Row)을 생성-->
+                        <tr>
+
+                            <!--각 열(Column)의 제목을 정의-->
+                            <th>부품명</th>
+                            <th>모델명</th>
+                            <th>수량</th>
+                            <th>위치</th>
+
+                            <!--수정 및 삭제 버튼 등을 배치하기 위한 빈 제목 셀-->
+                            <th></th>
+                        </tr>
+                    </thead>
+                        <!--실제 부품 목록 데이터가 표시되는 테이블 본문-->
+                        <!--id="part-list" : JavaScript에서 해당 요소를 식별하기 위한 ID-->
+                        <!--서버에서 조회한 부품 데이터를 JavaScript로 동적 추가할 예정-->
+                        <tbody id="part-list"></tbody>
+                </table>
+        </section>
     </main>
 
     <!--외부 JavaScript 파일 연결-->
