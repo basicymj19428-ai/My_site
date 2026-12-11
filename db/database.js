@@ -1,3 +1,28 @@
+//better-sqlite3 모듈을 불러옴(Node.js에서 SQLite 데이터베이스를 생성하고 관리하기 위한 라이브러리)
+const Database = require('better-sqlite3');
+
+//파일 및 디렉터리 경로를 처리하기 위한 Node.js 내장 모듈
+const path = require('path');
+
+//SQLite 데이터베이스 객체 생성 및 연결
+//__dirname : 현재 JavaScript 파일이 위치한 디렉터리의 절대 경로
+//path.join() : 파일이 존재하면 기존 데이터 베이스에 연결, 존재하지 않으면 새로운 데이터 베이스 파일 생성
+const db = new Database(path.join(__dirname, 'site.db'));
+
+//exec() : SQL문을 실행하는 메서드
+//parts : 부품 정보를 저장하기 위한 테이블 이름
+db.exec(
+    //테이블이 존재하지 않을 경우에만 생성
+    `CREATE TABLE IF NOT EXISTS parts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    model TEXT,
+    quantity INTEGER NOT NULL DEFAULT 0,
+    location TEXT,
+    created_at TEXT DEFAULT(datetime('now', 'localtime'))
+    )
+`);
+
 //get() : 조회 결과중 첫번쨰 행을 객체 형태로 반환
 //.n : 반환된 객체에서 n 속성의 값을 가져옴
 const count = db.prepare('SELECT COUNT(*) AS n FROM parts').get().n;

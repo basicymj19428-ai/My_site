@@ -93,4 +93,4 @@ router.delete('/:id', (req, res) => {
 });
 
 //생성한 Router 객체를 외부 모듈로 내보냄
-module.export = router;
+module.exports = router;
